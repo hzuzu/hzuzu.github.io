@@ -1,0 +1,48 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PubList from "../components/PubList.astro";
+import { profile, publications, preprints, abstracts } from "../data/site";
+
+const years = [...new Set(publications.map((p) => p.year))].sort((a, b) => b - a);
+const scholar = profile.links.find((l) => l.label === "Google Scholar");
+const orcid = profile.links.find((l) => l.label === "ORCID");
+---
+<Layout title={`Publications · ${profile.name}`}>
+  <section>
+    <div class="container narrow">
+      <p class="section-label"><a href="/">← home</a> // publications</p>
+      <h2>Publications</h2>
+      <p class="muted">
+        {publications.length} peer-reviewed articles. My name is in bold; "…" marks omitted co-authors.
+        The complete list is on <a href={scholar?.href} target="_blank" rel="noopener">Google Scholar</a> and
+        <a href={orcid?.href} target="_blank" rel="noopener">ORCID</a>.
+      </p>
+
+      {years.map((y) => (
+        <div class="year-block">
+          <h3 class="year mono">{y}</h3>
+          <PubList items={publications.filter((p) => p.year === y)} showYear={false} />
+        </div>
+      ))}
+
+      <h3 class="group">Preprints</h3>
+      <PubList items={preprints} />
+
+      <h3 class="group">Conference abstracts</h3>
+      <PubList items={abstracts} />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .narrow { max-width: 52rem; }
+  .section-label a { color: inherit; text-decoration: none; }
+  .section-label a:hover { text-decoration: underline; }
+  .muted a { color: var(--accent); }
+  .year-block { display: grid; grid-template-columns: 5rem 1fr; gap: 1rem; margin-top: 2.5rem; }
+  .year { margin: 0; color: var(--accent); font-size: 1rem; }
+  .group { margin: 3.5rem 0 1.25rem; font-size: 1.35rem; letter-spacing: -0.01em; }
+  @media (max-width: 640px) {
+    .year-block { grid-template-columns: 1fr; gap: 0.5rem; }
+  }
+</style>
