@@ -124,9 +124,9 @@ export const education = [
 
 export const stack = [
   { group: "Languages", items: ["Python", "R / Bioconductor", "Bash", "HTML", "CSS"] },
-  { group: "Workflows & compute", items: ["Nextflow", "SLURM / HPC", "Quarto"] },
-  { group: "Sequencing data", items: ["Bulk RNA-seq", "scRNA-seq", "Spatial RNA-seq", "scATAC-seq / Multiome", "Long-read sequencing", "CRISPR amplicon-seq"] },
-  { group: "Methods", items: ["Genome assembly", "Alternative splicing", "Variant calling", "CRISPR guide design", "Data visualization"] },
+  { group: "Workflows & compute", items: ["Nextflow", "Snakemake", "SLURM / HPC", "Git", "Conda", "Quarto"] },
+  { group: "Sequencing data", items: ["Bulk RNA-seq", "scRNA-seq (10x Genomics)", "Spatial RNA-seq", "ATAC-seq", "scATAC-seq", "10x Multiome", "Long-read sequencing", "CRISPR amplicon-seq"] },
+  { group: "Methods", items: ["Demultiplexing", "Read alignment & QC", "Differential expression", "Clustering & cell-type annotation", "GO & pathway enrichment", "PCA & correlation analysis", "Alternative splicing", "Genome assembly", "Variant calling", "CRISPR guide design", "Off-target analysis", "Indel quantification", "Data visualization"] },
 ];
 
 // Author lists: "Hassan H" is highlighted automatically. Titles may use <i> for gene/species names.
