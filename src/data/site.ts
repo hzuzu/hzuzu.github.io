@@ -10,9 +10,8 @@ export const profile = {
   employerUrl: "https://www.stowers.org",
   bio: [
     "I'm a bioinformatician at the Stowers Institute for Medical Research in Kansas City, where I've worked in the Institute's bioinformatics core since 2018. I turn next-generation sequencing data into biological insight for research in developmental and evolutionary biology.",
-    "My work spans bulk and single-cell RNA-seq, alternative splicing, CRISPR-Cas13d guide RNA design and off-target analysis, and CRISPR amplicon sequencing. I lead development of the Institute's automated sequencing-analysis pipelines, built in Nextflow.",
+    "My work spans bulk, single-cell and spatial RNA-seq, genome assembly and long-read sequencing analysis, alternative splicing, CRISPR-Cas13d guide RNA design and off-target analysis, and CRISPR amplicon sequencing. I lead development of the Institute's automated sequencing-analysis pipelines, built in Nextflow.",
   ],
-  exploring: ["Genome assembly", "Long-read sequencing"],
   links: [
     { label: "GitHub", href: "https://github.com/hzuzu" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/huzaifahassan/" },
@@ -126,8 +125,8 @@ export const education = [
 export const stack = [
   { group: "Languages", items: ["Python", "R / Bioconductor", "Bash"] },
   { group: "Workflows & compute", items: ["Nextflow", "SLURM / HPC", "Quarto"] },
-  { group: "Sequencing data", items: ["Bulk RNA-seq", "scRNA-seq", "scATAC-seq / Multiome", "CRISPR amplicon-seq"] },
-  { group: "Methods", items: ["Alternative splicing", "Variant calling", "CRISPR guide design", "Data visualization"] },
+  { group: "Sequencing data", items: ["Bulk RNA-seq", "scRNA-seq", "Spatial RNA-seq", "scATAC-seq / Multiome", "Long-read sequencing", "CRISPR amplicon-seq"] },
+  { group: "Methods", items: ["Genome assembly", "Alternative splicing", "Variant calling", "CRISPR guide design", "Data visualization"] },
 ];
 
 // Author lists: "Hassan H" is highlighted automatically. Titles may use <i> for gene/species names.

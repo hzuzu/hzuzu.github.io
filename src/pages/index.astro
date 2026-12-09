@@ -65,9 +65,6 @@ const initials = profile.name.split(" ").map((w) => w[0]).join("");
         <p class="section-label">// about</p>
         <h2>Sequencing data in, biological insight out.</h2>
         {profile.bio.map((p) => <p>{p}</p>)}
-        <p class="muted">
-          Currently exploring: {profile.exploring.map((e, i) => <><span class="tag">{e}</span>{i < profile.exploring.length - 1 && " "}</>)}
-        </p>
       </div>
     </div>
   </section>
