@@ -25,7 +25,7 @@ export const stats = [
   { value: "2018", label: "in the Stowers bioinformatics core since" },
   { value: "14", label: "peer-reviewed publications" },
   { value: "40%", label: "faster analysis turnaround from pipeline optimization" },
-  { value: "15+", label: "concurrent research projects supported each year" },
+  { value: "25+", label: "research projects supported each year, across 10+ labs" },
 ];
 
 export const projects = [
@@ -88,7 +88,7 @@ export const experience = [
     org: "Stowers Institute for Medical Research",
     period: "2024 – present",
     detail:
-      "Lead development of the Institute's automated sequencing-analysis pipelines (Nextflow); optimization cut analysis turnaround time by 40%. Computational analysis for 15+ concurrent research projects each year.",
+      "Lead development of the Institute's automated sequencing-analysis pipelines (Nextflow); optimization cut analysis turnaround time by 40%. Computational analysis for 25+ research projects each year, across 10+ labs.",
   },
   {
     role: "Programmer Analyst III",
