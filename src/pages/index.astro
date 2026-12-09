@@ -15,7 +15,7 @@ const initials = profile.name.split(" ").map((w) => w[0]).join("");
       <div>
         <p class="section-label">$ whoami</p>
         <h1>
-          {profile.name}
+          {profile.name}{" "}
           <span class="role">{profile.headline}</span>
         </h1>
         <p class="tagline">{profile.tagline}</p>
@@ -65,6 +65,9 @@ const initials = profile.name.split(" ").map((w) => w[0]).join("");
         <p class="section-label">// about</p>
         <h2>Sequencing data in, biological insight out.</h2>
         {profile.bio.map((p) => <p>{p}</p>)}
+        <p class="exploring muted">
+          Currently exploring: <span class="tags inline">{profile.exploring.map((e) => <span class="tag">{e}</span>)}</span>
+        </p>
       </div>
     </div>
   </section>
@@ -79,7 +82,7 @@ const initials = profile.name.split(" ").map((w) => w[0]).join("");
           <article class="card project reveal">
             <p class="kind mono">{p.kind}</p>
             <h3>{p.title}</h3>
-            <p class="muted desc">{p.description}</p>
+            <p class="muted desc" set:html={p.description} />
             <ul class="tags">{p.tags.map((t) => <li class="tag">{t}</li>)}</ul>
             {p.links.length > 0 && (
               <div class="proj-links">
@@ -104,7 +107,7 @@ const initials = profile.name.split(" ").map((w) => w[0]).join("");
               <span class="period mono">{e.period}</span>
               <h3>{e.role}</h3>
               <p class="org">{e.org}</p>
-              {e.detail && <p class="muted">{e.detail}</p>}
+              {e.detail && <p class="muted" set:html={e.detail} />}
             </li>
           ))}
         </ol>
@@ -145,7 +148,7 @@ const initials = profile.name.split(" ").map((w) => w[0]).join("");
   <section id="publications">
     <div class="container">
       <p class="section-label">// publications</p>
-      <h2>14 peer-reviewed papers</h2>
+      <h2>{publications.length} peer-reviewed papers</h2>
       <p class="muted">Selected highlights. My name is in bold.</p>
       <div class="reveal"><PubList items={featured} /></div>
       <p><a class="btn" href="/publications/">All publications →</a></p>
@@ -162,6 +165,7 @@ const initials = profile.name.split(" ").map((w) => w[0]).join("");
           <div class="card reveal">
             <h3>{l.title}</h3>
             <p class="muted">{l.text}</p>
+            {l.link && <p class="life-link"><a href={l.link.href} target="_blank" rel="noopener">{l.link.label} ↗</a></p>}
           </div>
         ))}
       </div>
@@ -195,6 +199,8 @@ const initials = profile.name.split(" ").map((w) => w[0]).join("");
     mask-image: linear-gradient(to bottom, black 70%, transparent);
   }
   .hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem; align-items: center; }
+  /* Let grid columns shrink below their content width, so the terminal scrolls instead of widening the page on phones */
+  .hero-grid > *, .two-col > *, .about > * { min-width: 0; }
   h1 { font-size: clamp(2.5rem, 6vw, 4rem); line-height: 1.05; letter-spacing: -0.035em; margin: 0 0 1.25rem; }
   .role {
     display: block;
@@ -240,8 +246,10 @@ const initials = profile.name.split(" ").map((w) => w[0]).join("");
     background: linear-gradient(135deg, var(--accent), var(--accent-2));
   }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); gap: 1.25rem; }
-  .grid.three { grid-template-columns: repeat(3, 1fr); }
+  .exploring { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+  .tags.inline { display: inline-flex; flex-wrap: wrap; gap: 0.4rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr)); gap: 1.25rem; }
+  .grid.three { grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); }
   .project { display: flex; flex-direction: column; gap: 0.75rem; }
   .project h3, .card h3 { margin: 0; font-size: 1.2rem; letter-spacing: -0.01em; }
   .kind { margin: 0; font-size: 0.75rem; color: var(--accent-2); text-transform: uppercase; letter-spacing: 0.06em; }
@@ -265,6 +273,10 @@ const initials = profile.name.split(" ").map((w) => w[0]).join("");
 
   .stack .card { display: flex; flex-direction: column; gap: 1rem; }
   .stack-title { font-size: 0.9rem !important; color: var(--muted); font-weight: 500; }
+
+  .life-link { margin: 0; font-family: var(--mono); font-size: 0.85rem; }
+  .life-link a { color: var(--accent); text-decoration: none; }
+  .life-link a:hover { text-decoration: underline; }
 
   .contact { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 2.5rem; }
   .contact h2 { margin-bottom: 0.5rem; }

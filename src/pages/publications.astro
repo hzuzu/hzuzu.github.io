@@ -11,13 +11,15 @@ const orcid = profile.links.find((l) => l.label === "ORCID");
   <section>
     <div class="container narrow">
       <p class="section-label"><a href="/">← home</a> // publications</p>
-      <h2>Publications</h2>
+      <h1>Publications</h1>
       <p class="muted">
-        {publications.length} peer-reviewed articles. My name is in bold; "…" marks omitted co-authors.
-        The complete list is on <a href={scholar?.href} target="_blank" rel="noopener">Google Scholar</a> and
+        {publications.length} peer-reviewed articles, plus preprints and a conference abstract. My name is in bold;
+        "…" marks omitted co-authors. These works are also listed on
+        <a href={scholar?.href} target="_blank" rel="noopener">Google Scholar</a> and
         <a href={orcid?.href} target="_blank" rel="noopener">ORCID</a>.
       </p>
 
+      <h2 class="group">Peer-reviewed articles</h2>
       {years.map((y) => (
         <div class="year-block">
           <h3 class="year mono">{y}</h3>
@@ -25,10 +27,10 @@ const orcid = profile.links.find((l) => l.label === "ORCID");
         </div>
       ))}
 
-      <h3 class="group">Preprints</h3>
+      <h2 class="group">Preprints</h2>
       <PubList items={preprints} />
 
-      <h3 class="group">Conference abstracts</h3>
+      <h2 class="group">Conference abstract</h2>
       <PubList items={abstracts} />
     </div>
   </section>
@@ -41,6 +43,7 @@ const orcid = profile.links.find((l) => l.label === "ORCID");
   .muted a { color: var(--accent); }
   .year-block { display: grid; grid-template-columns: 5rem 1fr; gap: 1rem; margin-top: 2.5rem; }
   .year { margin: 0; color: var(--accent); font-size: 1rem; }
+  h1 { font-size: clamp(2rem, 4vw, 2.75rem); letter-spacing: -0.03em; line-height: 1.1; margin: 0 0 1rem; }
   .group { margin: 3.5rem 0 1.25rem; font-size: 1.35rem; letter-spacing: -0.01em; }
   @media (max-width: 640px) {
     .year-block { grid-template-columns: 1fr; gap: 0.5rem; }

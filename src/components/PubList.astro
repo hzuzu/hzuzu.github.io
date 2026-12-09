@@ -20,7 +20,7 @@ const highlight = (s: string) => s.replace(/Hassan H/g, "<b>Hassan H</b>");
       <div class="pub-title" set:html={p.title} />
       <div class="pub-meta">
         <span set:html={highlight(p.authors)} /> · <i>{p.venue}</i>{showYear && <> ({p.year})</>}
-        {p.doi && <> · <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener">doi ↗</a></>}
+        {p.doi && <> · <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener">doi:{p.doi}<span aria-hidden="true"> ↗</span></a></>}
       </div>
     </li>
   ))}

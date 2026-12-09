@@ -128,7 +128,10 @@ const nav = [
   .foot a:hover { color: var(--accent); }
 
   @media (max-width: 760px) {
-    nav { display: none; }
+    .bar { flex-wrap: wrap; height: auto; padding: 0.6rem 0; row-gap: 0.4rem; }
     .icon-btn { margin-left: auto; }
+    nav { order: 3; flex-basis: 100%; margin-left: 0; }
+    nav { overflow: visible; }
+    nav ul { flex-wrap: wrap; column-gap: 1.1rem; row-gap: 0.25rem; padding-bottom: 0.2rem; }
   }
 </style>

@@ -9,9 +9,10 @@ export const profile = {
   employer: "Stowers Institute for Medical Research",
   employerUrl: "https://www.stowers.org",
   bio: [
-    "I'm a bioinformatician at the Stowers Institute for Medical Research in Kansas City, where I've worked in the Institute's bioinformatics core since 2018. I turn next-generation sequencing data into biological insight for research in developmental and evolutionary biology.",
-    "My work spans bulk, single-cell and spatial RNA-seq, genome assembly and long-read sequencing analysis, alternative splicing, CRISPR-Cas13d guide RNA design and off-target analysis, and CRISPR amplicon sequencing. I lead development of the Institute's automated sequencing-analysis pipelines, built in Nextflow.",
+    "I'm a bioinformatician at the Stowers Institute for Medical Research in Kansas City, where I've worked in the Institute's Computational Biology core since 2018. I turn next-generation sequencing data into biological insight for research in developmental and evolutionary biology.",
+    "My work spans bulk, single-cell and spatial transcriptomics, chromatin profiling, genome assembly and long-read sequencing, and CRISPR technologies, from guide RNA design and off-target analysis to amplicon sequencing. I lead development of the Institute's automated sequencing-analysis pipelines, built in Nextflow.",
   ],
+  exploring: ["Element Cytos data analysis (multiomic CRISPR screening)", "T2T assembly curation with verkko-fillet"],
   links: [
     { label: "GitHub", href: "https://github.com/hzuzu" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/huzaifahassan/" },
@@ -20,31 +21,25 @@ export const profile = {
   ],
 };
 
-export const stats = [
-  { value: "2018", label: "in the Stowers bioinformatics core since" },
-  { value: "14", label: "peer-reviewed publications" },
-  { value: "40%", label: "faster analysis turnaround from pipeline optimization" },
-  { value: "25+", label: "research projects supported each year, across 10+ labs" },
-];
-
 export const projects = [
   {
     title: "gRNADesign",
     kind: "Open source",
     description:
-      "Guide RNA design and off-target scoring for RNA-targeting CRISPR-Cas13d. Computes RNA folding scores and aligns each guide against the transcriptome to flag potential off-targets. Built for the Cas13d embryo knockdown study and since used in a published Cas13d screening study (EMBO Journal, 2025).",
+      "Guide RNA design and off-target scoring for RNA-targeting CRISPR-Cas13d, written for the Bazzini Lab. Ranks guides by RNA accessibility using the lab's folding score, then aligns each guide against the transcriptome to flag potential off-targets, the off-target analysis I developed for the 2020 Cas13d embryo study. Open source since 2024 and since used in a published Cas13d screening study (EMBO Journal, 2025).",
     tags: ["Python", "CRISPR-Cas13d", "Off-target analysis", "MIT license"],
     links: [
       { label: "GitHub", href: "https://github.com/hzuzu/gRNADesign" },
-      { label: "Paper", href: "https://doi.org/10.1016/j.devcel.2020.07.013" },
+      { label: "Paper (2020)", href: "https://doi.org/10.1016/j.devcel.2020.07.013" },
+      { label: "EMBO J 2025", href: "https://doi.org/10.1038/s44318-025-00617-8" },
     ],
   },
   {
     title: "Automated sequencing pipelines",
     kind: "Production · Stowers Institute",
     description:
-      "Nextflow pipelines that process sequencing data for research groups across the Institute: demultiplexing, alignment and QC, then bulk RNA-seq and 10x Genomics single-cell RNA-seq, ATAC-seq and Multiome analysis with automatically generated reports. Optimization cut analysis turnaround time by 40%.",
-    tags: ["Nextflow", "SLURM / HPC", "10x Genomics", "Bash"],
+      "Nextflow pipelines that process sequencing data for research groups across the Institute: demultiplexing, alignment and QC, then bulk RNA-seq and 10x Genomics single-cell RNA-seq, single-cell ATAC-seq and Multiome analysis with automatically generated reports. Optimization cut analysis turnaround time by 40%.",
+    tags: ["Nextflow", "SLURM / HPC", "Python", "Bash"],
     links: [],
   },
   {
@@ -65,14 +60,14 @@ export const projects = [
   },
   {
     title: "Splicing defects in a craniofacial disorder",
-    kind: "Analysis · J Dental Research (2025)",
+    kind: "Analysis · Journal of Dental Research (2025)",
     description:
-      "Splicing analysis of mutant zebrafish in a multi-center study across four countries, revealing the widespread mRNA splicing defects that explain how loss of SF3B2 causes craniofacial microsomia.",
+      "RNA-seq splicing analysis of <i>sf3b2</i> mutant zebrafish in a multi-center study across four countries. It revealed widespread mRNA splicing defects, part of the study's evidence that splicing defects and cell death cause <i>SF3B2</i>-linked craniofacial microsomia.",
     tags: ["Alternative splicing", "RNA-seq", "Zebrafish"],
     links: [{ label: "Paper", href: "https://doi.org/10.1177/00220345251325818" }],
   },
   {
-    title: "Muscle and metabolism in cavefish",
+    title: "Muscle transcriptomics in cavefish",
     kind: "Analysis · PNAS (2023)",
     description:
       "Transcriptome analysis showing a strong reduction of fast-muscle genes in blind Mexican cavefish, in wild-caught as well as lab-raised fish.",
@@ -87,7 +82,7 @@ export const experience = [
     org: "Stowers Institute for Medical Research",
     period: "2024 – present",
     detail:
-      "Lead development of the Institute's automated sequencing-analysis pipelines (Nextflow); optimization cut analysis turnaround time by 40%. Computational analysis for 25+ research projects each year, across 10+ labs.",
+      "Lead development of the Institute's automated sequencing-analysis pipelines (Nextflow); optimization cut analysis turnaround time by 40%. Computational analysis for 25+ research projects each year, across 10+ labs. Mentor in the Stowers Computational Biology Scholars Program (2025–2026): I was the primary mentor for one scholar during their six months in the Computational Biology core and continued to advise them during their six-month lab placement. The scholar ran the SCENIC+ gene-regulatory-network analysis for a published <i>Drosophila</i> visual-system study (PNAS, 2026), on which I am a co-author.",
   },
   {
     role: "Programmer Analyst III",
@@ -123,10 +118,37 @@ export const education = [
 ];
 
 export const stack = [
-  { group: "Languages", items: ["Python", "R / Bioconductor", "Bash", "HTML", "CSS"] },
-  { group: "Workflows & compute", items: ["Nextflow", "Snakemake", "SLURM / HPC", "Git", "Conda", "Quarto"] },
-  { group: "Sequencing data", items: ["Bulk RNA-seq", "scRNA-seq (10x Genomics)", "Spatial RNA-seq", "ATAC-seq", "scATAC-seq", "10x Multiome", "Long-read sequencing", "CRISPR amplicon-seq"] },
-  { group: "Methods", items: ["Demultiplexing", "Read alignment & QC", "Differential expression", "Clustering & cell-type annotation", "GO & pathway enrichment", "PCA & correlation analysis", "Alternative splicing", "Genome assembly", "Variant calling", "CRISPR guide design", "Off-target analysis", "Indel quantification", "Data visualization"] },
+  { group: "Programming", items: ["Python", "R / Bioconductor", "Bash", "HTML & CSS"] },
+  {
+    group: "Sequencing platforms",
+    items: ["Illumina (short-read)", "Singular Genomics G4 (short-read)", "Element AVITI (short-read)", "Oxford Nanopore (long-read)", "PacBio (long-read)"],
+  },
+  { group: "Workflows & infrastructure", items: ["Nextflow", "Snakemake", "HPC (SLURM)", "Git", "Conda / Mamba", "Quarto"] },
+  {
+    group: "Transcriptomics",
+    items: ["Bulk RNA-seq", "Small RNA-seq (miRNA)", "Single-cell RNA-seq", "Spatial transcriptomics", "Full-length isoform analysis (long-read)", "Alternative splicing analysis"],
+  },
+  {
+    group: "Epigenomics",
+    items: ["ATAC-seq", "Single-cell multiome (RNA + ATAC)", "ChIP-seq", "CUT&RUN (incl. Nanopore long-read)"],
+  },
+  {
+    group: "Genomics",
+    items: ["Genome assembly (long-read + short-read Hi-C scaffolding)", "Variant calling (short-read)", "Structural-variant calling (long-read)"],
+  },
+  {
+    group: "CRISPR",
+    items: ["Guide RNA design (Cas9, Cas13d)", "Off-target analysis", "Amplicon sequencing", "Indel quantification"],
+  },
+  {
+    group: "Analysis",
+    items: [
+      "Differential expression & functional enrichment",
+      "Single-cell clustering & cell-type annotation",
+      "Trajectory inference",
+      "GRN inference (CellOracle, SCENIC+)",
+    ],
+  },
 ];
 
 // Author lists: "Hassan H" is highlighted automatically. Titles may use <i> for gene/species names.
@@ -159,9 +181,24 @@ export const abstracts = [
 
 export const life = [
   {
-    title: "3D design & printing",
-    text: "Fascinated by 3D design for several years; designing in Autodesk Fusion 360 since late 2025, and with help from AI tools since late 2026. I print at home on a Bambu Lab X2D in multiple colours: toys for a young child, Ramadan window decorations, an ESP32 case and a holiday wreath display for an office contest. Drawn to toys, vehicles, landscapes and Islamic geometric design.",
+    title: "Maker projects",
+    text: "My hobbies come together in maker projects that combine 3D printing, electronics and AI-assisted coding. One example is an automatic plant-watering system with soil-moisture sensing, built from 3D-printed parts in Fusion 360, a Raspberry Pi and ESP32 boards. I also print toys, home-improvement parts and Islamic geometric decorations, and build small apps like TinyKeyboardSmash, an Android TV app that opens the tinyfingers.net keyboard-smash page full-screen.",
+    link: { label: "TinyKeyboardSmash on GitHub", href: "https://github.com/hzuzu/tinyKeyboardSmash" },
   },
-  { title: "Reading", text: "I'm an avid reader of books." },
-  { title: "Nature walks", text: "I like to spend time outdoors, walking on nature trails." },
+  {
+    title: "Reading",
+    text: "I read Middle Eastern history, biographies and thrillers, plus self-help and psychology for personal growth and well-being.",
+  },
+  {
+    title: "Nature walks",
+    text: "I love walking tree-lined trails, especially around lakes and ponds. It's my favourite way to slow down and recharge.",
+  },
+];
+
+// Defined after `publications` so the paper count can be computed from the list.
+export const stats = [
+  { value: "2018", label: "joined the Stowers Institute" },
+  { value: String(publications.length), label: "peer-reviewed publications" },
+  { value: "40%", label: "faster analysis turnaround from pipeline optimization" },
+  { value: "25+", label: "research projects supported each year, across 10+ labs" },
 ];

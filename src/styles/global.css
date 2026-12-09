@@ -25,9 +25,9 @@
   --border: #dbe2ea;
   --text: #0f1720;
   --muted: #586473;
-  --accent: #0d9488;
+  --accent: #0f766e;
   --accent-2: #4f46e5;
-  --accent-soft: rgba(13, 148, 136, 0.1);
+  --accent-soft: rgba(15, 118, 110, 0.1);
   --grid: rgba(15, 23, 32, 0.045);
   --shadow: 0 10px 30px rgba(15, 23, 32, 0.08);
   color-scheme: light;
@@ -35,6 +35,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+@media (max-width: 760px) { html { scroll-padding-top: 8.5rem; } }
 body {
   margin: 0;
   background: var(--bg);
@@ -111,7 +112,7 @@ h2 {
 .pub-title { font-weight: 600; }
 .pub-meta { font-size: 0.9rem; color: var(--muted); }
 .pub-meta b { color: var(--text); font-weight: 600; }
-.pub-meta a { color: var(--accent); text-decoration: none; font-family: var(--mono); font-size: 0.8rem; }
+.pub-meta a { color: var(--accent); text-decoration: none; font-family: var(--mono); font-size: 0.8rem; overflow-wrap: anywhere; }
 
 /* Reveal-on-scroll (only when JS is running) */
 .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
