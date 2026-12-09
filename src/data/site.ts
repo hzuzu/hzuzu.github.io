@@ -123,7 +123,7 @@ export const education = [
 ];
 
 export const stack = [
-  { group: "Languages", items: ["Python", "R / Bioconductor", "Bash"] },
+  { group: "Languages", items: ["Python", "R / Bioconductor", "Bash", "HTML", "CSS"] },
   { group: "Workflows & compute", items: ["Nextflow", "SLURM / HPC", "Quarto"] },
   { group: "Sequencing data", items: ["Bulk RNA-seq", "scRNA-seq", "Spatial RNA-seq", "scATAC-seq / Multiome", "Long-read sequencing", "CRISPR amplicon-seq"] },
   { group: "Methods", items: ["Genome assembly", "Alternative splicing", "Variant calling", "CRISPR guide design", "Data visualization"] },
